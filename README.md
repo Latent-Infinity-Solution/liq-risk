@@ -86,10 +86,10 @@ portfolio = PortfolioState(
 
 # Create risk config (or use defaults)
 config = RiskConfig(
-    max_position_pct=0.05,      # Max 5% per position
-    max_positions=20,           # Max 20 concurrent positions
-    risk_per_trade=0.01,        # Risk 1% per trade
-    max_drawdown_halt=0.15,     # Halt at 15% drawdown
+    max_position_pct=0.05,  # Max 5% per position
+    max_positions=20,  # Max 20 concurrent positions
+    risk_per_trade=0.01,  # Risk 1% per trade
+    max_drawdown_halt=0.15,  # Halt at 15% drawdown
 )
 
 # Create a signal
@@ -208,9 +208,9 @@ from decimal import Decimal
 from liq.risk.sizers import CryptoFractionalSizer
 
 sizer = CryptoFractionalSizer(
-    fraction=0.02,                    # 2% of equity per position
-    min_qty=Decimal("0.0001"),        # Minimum quantity
-    step_qty=Decimal("0.0001"),       # Step size for rounding
+    fraction=0.02,  # 2% of equity per position
+    min_qty=Decimal("0.0001"),  # Minimum quantity
+    step_qty=Decimal("0.0001"),  # Step size for rounding
 )
 ```
 
@@ -338,25 +338,21 @@ config = RiskConfig()
 # Or customize
 config = RiskConfig(
     # Position limits
-    max_position_pct=0.05,       # Max 5% per position
-    max_positions=50,            # Max 50 positions
-    min_position_value=100,      # Min $100 per order
-
+    max_position_pct=0.05,  # Max 5% per position
+    max_positions=50,  # Max 50 positions
+    min_position_value=100,  # Min $100 per order
     # Exposure limits
-    max_sector_pct=0.30,         # Max 30% per sector
-    max_gross_leverage=1.0,      # Max 100% gross exposure
-    max_net_leverage=1.0,        # Max 100% net exposure
-
+    max_sector_pct=0.30,  # Max 30% per sector
+    max_gross_leverage=1.0,  # Max 100% gross exposure
+    max_net_leverage=1.0,  # Max 100% net exposure
     # Sizing parameters
-    risk_per_trade=0.01,         # Risk 1% per trade
-    kelly_fraction=0.25,         # Use quarter Kelly
-
+    risk_per_trade=0.01,  # Risk 1% per trade
+    kelly_fraction=0.25,  # Use quarter Kelly
     # Risk controls
-    stop_loss_atr_mult=2.0,      # Stop at 2× ATR
-    max_drawdown_halt=0.15,      # Halt at 15% drawdown
-
+    stop_loss_atr_mult=2.0,  # Stop at 2× ATR
+    max_drawdown_halt=0.15,  # Halt at 15% drawdown
     # Trading costs (for cost-aware sizing)
-    default_borrow_rate=0.02,    # 2% annual borrow for shorts
+    default_borrow_rate=0.02,  # 2% annual borrow for shorts
     default_slippage_pct=0.001,  # 0.1% slippage
     default_commission_pct=0.0005,  # 0.05% commission
 )
@@ -370,12 +366,12 @@ Current market conditions for sizing decisions:
 from liq.risk import MarketState
 
 state = MarketState(
-    current_bars={"AAPL": bar},           # Latest price bars
-    volatility={"AAPL": Decimal("2.50")}, # ATR per symbol
-    liquidity={"AAPL": Decimal("50M")},   # Daily volume
-    sector_map={"AAPL": "Technology"},    # Optional sector mapping
+    current_bars={"AAPL": bar},  # Latest price bars
+    volatility={"AAPL": Decimal("2.50")},  # ATR per symbol
+    liquidity={"AAPL": Decimal("50M")},  # Daily volume
+    sector_map={"AAPL": "Technology"},  # Optional sector mapping
     borrow_rates={"GME": Decimal("0.50")},  # Optional per-symbol borrow rates
-    regime="normal",                       # Optional market regime
+    regime="normal",  # Optional market regime
     timestamp=datetime.now(timezone.utc),  # Must be timezone-aware
 )
 ```
@@ -394,7 +390,7 @@ The engine calculates ATR-based stops and targets:
 # Short: target = entry - (ATR × take_profit_atr_mult)
 
 config = RiskConfig(
-    stop_loss_atr_mult=2.0,    # Stop at 2× ATR
+    stop_loss_atr_mult=2.0,  # Stop at 2× ATR
     take_profit_atr_mult=3.0,  # Take profit at 3× ATR (risk:reward = 1:1.5)
 )
 
@@ -414,7 +410,10 @@ Trading can be automatically halted during drawdowns:
 ```python
 # Pass high water mark to enable drawdown tracking
 result = engine.process_signals(
-    signals, portfolio, market, config,
+    signals,
+    portfolio,
+    market,
+    config,
     high_water_mark=Decimal("120000"),  # Peak equity
 )
 

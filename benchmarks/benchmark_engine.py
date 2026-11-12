@@ -111,6 +111,8 @@ def benchmark_constraint_chain(n_orders: int = 1000, iterations: int = 100) -> f
     """
     from liq.core import OrderRequest, OrderSide, OrderType
 
+    from liq.risk import ConstraintResult
+
     now = datetime.now(UTC)
     symbols = [f"SYM{i:04d}" for i in range(n_orders)]
     market_state = create_market_state(symbols, now)
@@ -147,25 +149,19 @@ def benchmark_constraint_chain(n_orders: int = 1000, iterations: int = 100) -> f
     ]
 
     # Warmup
-    result = orders
+    result: list[OrderRequest] = orders
     for c in constraints:
         output = c.apply(result, portfolio, market_state, config)
-        if isinstance(output, list):
-            result = output
-        else:
-            result = output.orders
+        result = output.orders if isinstance(output, ConstraintResult) else output
 
     # Benchmark
     times = []
     for _ in range(iterations):
         start = time.perf_counter()
-    result = orders
-    for c in constraints:
-        output = c.apply(result, portfolio, market_state, config)
-        if isinstance(output, list):
-            result = output
-        else:
-            result = output.orders
+        result = orders
+        for c in constraints:
+            output = c.apply(result, portfolio, market_state, config)
+            result = output.orders if isinstance(output, ConstraintResult) else output
         elapsed = time.perf_counter() - start
         times.append(elapsed * 1000)
 
