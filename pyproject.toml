@@ -15,6 +15,7 @@ dependencies = [
     "liq-signals>=0.1.1",
     "pydantic>=2.10",
     "polars>=0.20",
+    "polars>=2; python_version >= '3.15'",
     "numpy>=2.0",
     "scipy>=1.12",
 ]
