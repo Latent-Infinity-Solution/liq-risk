@@ -33,33 +33,48 @@ def main() -> None:
     # Market data for tech stocks
     bars = {
         "AAPL": Bar(
-            timestamp=now, symbol="AAPL",
-            open=Decimal("150"), high=Decimal("152"),
-            low=Decimal("148"), close=Decimal("150"),
+            timestamp=now,
+            symbol="AAPL",
+            open=Decimal("150"),
+            high=Decimal("152"),
+            low=Decimal("148"),
+            close=Decimal("150"),
             volume=Decimal("50000000"),
         ),
         "MSFT": Bar(
-            timestamp=now, symbol="MSFT",
-            open=Decimal("380"), high=Decimal("385"),
-            low=Decimal("375"), close=Decimal("380"),
+            timestamp=now,
+            symbol="MSFT",
+            open=Decimal("380"),
+            high=Decimal("385"),
+            low=Decimal("375"),
+            close=Decimal("380"),
             volume=Decimal("30000000"),
         ),
         "GOOGL": Bar(
-            timestamp=now, symbol="GOOGL",
-            open=Decimal("140"), high=Decimal("142"),
-            low=Decimal("138"), close=Decimal("140"),
+            timestamp=now,
+            symbol="GOOGL",
+            open=Decimal("140"),
+            high=Decimal("142"),
+            low=Decimal("138"),
+            close=Decimal("140"),
             volume=Decimal("20000000"),
         ),
         "XOM": Bar(
-            timestamp=now, symbol="XOM",
-            open=Decimal("100"), high=Decimal("102"),
-            low=Decimal("98"), close=Decimal("100"),
+            timestamp=now,
+            symbol="XOM",
+            open=Decimal("100"),
+            high=Decimal("102"),
+            low=Decimal("98"),
+            close=Decimal("100"),
             volume=Decimal("15000000"),
         ),
         "JPM": Bar(
-            timestamp=now, symbol="JPM",
-            open=Decimal("180"), high=Decimal("182"),
-            low=Decimal("178"), close=Decimal("180"),
+            timestamp=now,
+            symbol="JPM",
+            open=Decimal("180"),
+            high=Decimal("182"),
+            low=Decimal("178"),
+            close=Decimal("180"),
             volume=Decimal("10000000"),
         ),
     }
@@ -110,7 +125,7 @@ def main() -> None:
         max_positions=3,  # Only allow 3 positions
         max_sector_pct=0.25,  # 25% max per sector
         max_correlation=0.70,  # Filter highly correlated assets
-        min_position_value=100,  # Min $100 per position
+        min_position_value=Decimal("100"),  # Min $100 per position
         risk_per_trade=0.05,  # Higher risk per trade for demo
     )
 
